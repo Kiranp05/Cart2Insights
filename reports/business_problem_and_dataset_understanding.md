@@ -10,23 +10,25 @@ The objective of the Cart2Insights project is to analyze these interconnected da
 
 The analysis focuses on understanding sales performance, customer purchasing behavior, product and seller performance, delivery efficiency, and customer satisfaction.
 
-Business Domain: E-Commerce and Retail Analytics. 2. Identify the Key Business Objectives
-The major business objectives of this project are:
+Business Domain: E-Commerce and Retail Analytics.
+
+2. Identify the Key Business Objectives
+   The major business objectives of this project are:
 
 1. E-Commerce Performance Monitoring: Analyze overall business performance using revenue, order volume, customer count, and other key metrics.
 
-2. Customer Behavior and Segmentation: Understand customer purchasing patterns, spending behavior, repeat purchases, and customer distribution.
+1. Customer Behavior and Segmentation: Understand customer purchasing patterns, spending behavior, repeat purchases, and customer distribution.
 
-3. Sales and Revenue Optimization: Identify revenue trends, top-selling products, and high-performing product categories.
+1. Sales and Revenue Optimization: Identify revenue trends, top-selling products, and high-performing product categories.
 
-4. Product and Seller Performance Analysis: Evaluate product performance, seller revenue, seller order volume, and customer ratings.
+1. Product and Seller Performance Analysis: Evaluate product performance, seller revenue, seller order volume, and customer ratings.
 
-5. Delivery and Operational Optimization: Analyze delivery time, delayed orders, on-time delivery rates, and delivery performance across locations.
+1. Delivery and Operational Optimization: Analyze delivery time, delayed orders, on-time delivery rates, and delivery performance across locations.
 
-6. Customer Experience Improvement: Understand customer satisfaction through review scores and identify factors that may influence customer ratings.
+1. Customer Experience Improvement: Understand customer satisfaction through review scores and identify factors that may influence customer ratings.
 
-7. Data-Driven Business Decision Making: Convert analytical findings into meaningful business insights and actionable recommendations.
-8. Define the Questions the Analysis Should Answer
+1. Data-Driven Business Decision Making: Convert analytical findings into meaningful business insights and actionable recommendations.
+1. Define the Questions the Analysis Should Answer
    The project aims to answer the following business questions:
 
 A. Sales and Revenue Analysis
@@ -71,189 +73,167 @@ Project: Cart2Insights – Decoding E-Commerce Performance
 The Cart2Insights project contains 9 relational tables. Each table stores information about a specific part of the e-commerce business.
 
 The tables are connected through primary keys (PK) and foreign keys (FK), allowing us to analyze data across customers, orders, products, sellers, payments, deliveries, and reviews.
-No.	Table Name	Purpose
-1	Customers	Stores customer details and location information.
-2	Orders	Stores order details, status, purchase date, and delivery dates.
-3	Order Items	Stores products purchased in each order, seller details, price, and freight charges.
-4	Products	Stores product information such as category, weight, dimensions, and photo quantity.
-5	Sellers	Stores seller details and location information.
-6	Order Payments	Stores payment methods, installment details, and payment values.
-7	Order Reviews	Stores customer ratings, review comments, and review dates.
-8	Product Category Translation	Maps product category names to their English translations.
-9	Geolocation	Stores geographical information such as ZIP code prefixes, latitude, longitude, city, and state.
+No. Table Name Purpose
+1 Customers Stores customer details and location information.
+2 Orders Stores order details, status, purchase date, and delivery dates.
+3 Order Items Stores products purchased in each order, seller details, price, and freight charges.
+4 Products Stores product information such as category, weight, dimensions, and photo quantity.
+5 Sellers Stores seller details and location information.
+6 Order Payments Stores payment methods, installment details, and payment values.
+7 Order Reviews Stores customer ratings, review comments, and review dates.
+8 Product Category Translation Maps product category names to their English translations.
+9 Geolocation Stores geographical information such as ZIP code prefixes, latitude, longitude, city, and state.
 
 2.2 Understand Columns and Data Types
 The ER diagram provides the following columns and data types.
+
 1. CUSTOMERS
-Purpose: Stores customer identification and geographical information.
-Column	Data Type	Key
-customer_id	string	PK
-customer_unique_id	string	
-customer_zip_code_prefix	string	FK
-customer_city	string	
-customer_state	string	
+   Purpose: Stores customer identification and geographical information.
+   Column Data Type Key
+   customer_id string PK
+   customer_unique_id string
+   customer_zip_code_prefix string FK
+   customer_city string
+   customer_state string
 
 2. ORDERS
-Purpose: Stores order information and tracks order delivery status.
-Column	Data Type	Key
-order_id	string	PK
-customer_id	string	FK
-order_status	string	
-order_purchase_timestamp	datetime	
-order_delivered_customer_date	datetime	
-order_estimated_delivery_date	datetime	
+   Purpose: Stores order information and tracks order delivery status.
+   Column Data Type Key
+   order_id string PK
+   customer_id string FK
+   order_status string
+   order_purchase_timestamp datetime
+   order_delivered_customer_date datetime
+   order_estimated_delivery_date datetime
 
 3. ORDER_ITEMS
-Purpose: Stores individual products associated with each order.
-Column	Data Type	Key
-order_id	string	FK
-order_item_id	int	PK
-product_id	string	FK
-seller_id	string	FK
-shipping_limit_date	datetime	
-price	float	
-freight_value	float	
+   Purpose: Stores individual products associated with each order.
+   Column Data Type Key
+   order_id string FK
+   order_item_id int PK
+   product_id string FK
+   seller_id string FK
+   shipping_limit_date datetime
+   price float
+   freight_value float
 
 4. PRODUCTS
-Purpose: Stores product details and physical attributes.
-Column	Data Type	Key
-product_id	string	PK
-product_category_name	string	FK
-product_weight_g	int	
-product_length_cm	int	
-product_photos_qty	int	
+   Purpose: Stores product details and physical attributes.
+   Column Data Type Key
+   product_id string PK
+   product_category_name string FK
+   product_weight_g int
+   product_length_cm int
+   product_photos_qty int
 
 5. SELLERS
-Purpose: Stores seller identification and location information.
-Column	Data Type	Key
-seller_id	string	PK
-seller_zip_code_prefix	string	FK
-seller_city	string	
-seller_state	string	
+   Purpose: Stores seller identification and location information.
+   Column Data Type Key
+   seller_id string PK
+   seller_zip_code_prefix string FK
+   seller_city string
+   seller_state string
 
 6. ORDER_PAYMENTS
-Purpose: Stores payment information for customer orders.
-Column	Data Type	Key
-order_id	string	FK
-payment_sequential	int	PK
-payment_type	string	
-payment_installments	int	
-payment_value	float	
+   Purpose: Stores payment information for customer orders.
+   Column Data Type Key
+   order_id string FK
+   payment_sequential int PK
+   payment_type string
+   payment_installments int
+   payment_value float
 
 7. ORDER_REVIEWS
-Purpose: Stores customer feedback and satisfaction ratings.
-Column	Data Type	Key
-review_id	string	PK
-order_id	string	FK
-review_score	int	
-review_comment_message	string	
-review_creation_date	datetime	
+   Purpose: Stores customer feedback and satisfaction ratings.
+   Column Data Type Key
+   review_id string PK
+   order_id string FK
+   review_score int
+   review_comment_message string
+   review_creation_date datetime
 
 8. PRODUCT_CATEGORY_TRANSLATION
-Purpose: Translates product category names into English.
-Column	Data Type	Key
-product_category_name	string	PK
-product_category_name_english	string	
+   Purpose: Translates product category names into English.
+   Column Data Type Key
+   product_category_name string PK
+   product_category_name_english string
 
 9. GEOLOCATION
-Purpose: Stores geographical coordinates and location information based on ZIP code prefixes.
-Column	Data Type	Key
-geolocation_zip_code_prefix	string	PK
-geolocation_lat	float	
-geolocation_lng	float	
-geolocation_city	string	
-geolocation_state	string	
+   Purpose: Stores geographical coordinates and location information based on ZIP code prefixes.
+   Column Data Type Key
+   geolocation_zip_code_prefix string PK
+   geolocation_lat float
+   geolocation_lng float
+   geolocation_city string
+   geolocation_state string
 
 Note: These are the data types shown in your supplied ER diagram. We will compare them with the actual CSV data types in Step 3.
+
 1. Primary Key and Foreign Key clarification
-Your note about composite keys is correct. I recommend retaining it and making these distinctions clear:
-Table	Primary Key	Relationship columns
-Customers	customer_id	customer_zip_code_prefix
-Orders	order_id	customer_id
-Order Items	order_id + order_item_id	product_id, seller_id
-Products	product_id	product_category_name
-Sellers	seller_id	seller_zip_code_prefix
-Order Payments	order_id + payment_sequential	—
-Order Reviews	review_id	order_id
-Product Category Translation	product_category_name	—
-Geolocation	No guaranteed unique row-level key	—
+   Your note about composite keys is correct. I recommend retaining it and making these distinctions clear:
+   Table Primary Key Relationship columns
+   Customers customer_id customer_zip_code_prefix
+   Orders order_id customer_id
+   Order Items order_id + order_item_id product_id, seller_id
+   Products product_id product_category_name
+   Sellers seller_id seller_zip_code_prefix
+   Order Payments order_id + payment_sequential —
+   Order Reviews review_id order_id
+   Product Category Translation product_category_name —
+   Geolocation No guaranteed unique row-level key —
 
 2.4 Understand Relationships Between Tables
 The ER diagram illustrates how the nine tables are connected.
-1
-Customers → Orders
+
+1.Customers → Orders
 
 One customer can place multiple orders. Each order belongs to one customer.
 
 Relationship: One-to-Many (1:N)
 
-
-
-2
-Orders → Order Items
+2.Orders → Order Items
 
 One order can contain multiple products.
 
 Relationship: One-to-Many (1:N)
 
-
-
-3
-Orders → Order Payments
+3.Orders → Order Payments
 
 One order can have multiple payment records.
 
 Relationship: One-to-Many (1:N)
 
-
-
-4
-Orders → Order Reviews
+4.Orders → Order Reviews
 
 An order can have associated customer review records.
 
 Relationship: One-to-Many (1:N)
 
-
-
-5
-Products → Order Items
+5.Products → Order Items
 
 A product can appear in multiple order items.
 
 Relationship: One-to-Many (1:N)
 
-
-
-6
-Sellers → Order Items
+6.Sellers → Order Items
 
 A seller can sell products across multiple order items.
 
 Relationship: One-to-Many (1:N)
 
-
-
-7
-Product Category Translation → Products
+7.Product Category Translation → Products
 
 A category can be associated with multiple products.
 
 Relationship: One-to-Many (1:N)
 
-
-
-8
-Geolocation → Customers
+8.Geolocation → Customers
 
 Customer ZIP code prefixes are mapped to geographical information.
 
 Relationship: ZIP-prefix-based mapping.
 
-
-
-9
-Geolocation → Sellers
+9.Geolocation → Sellers
 
 Seller ZIP code prefixes are mapped to geographical information.
 
@@ -261,116 +241,115 @@ Relationship: ZIP-prefix-based mapping.
 
 Business importance of these relationships
 These relationships allow us to combine information from multiple tables and answer questions such as:
+
 - Which customers generate the highest revenue?
 - Which product categories generate the most sales?
 - Which sellers contribute the most revenue?
 - Do delayed deliveries affect customer satisfaction?
 - Which locations have the highest order volume?
 
-
 Data Dictionary
 Objective: Document all columns in the nine datasets, including their descriptions, data types, and purposes.
 
 The project contains 9 tables and 52 columns.
+
 1. Customers
-99,441 rows · 5 columns
-Column Name	Data Type	Description
-customer_id	object (str)	Unique identifier assigned to each customer order record.
-customer_unique_id	object (str)	Identifier representing a unique customer across orders.
-customer_zip_code_prefix	int64	Customer's ZIP code prefix.
-customer_city	object (str)	City where the customer is located.
-customer_state	object (str)	State where the customer is located.
+   99,441 rows · 5 columns
+   Column Name Data Type Description
+   customer_id object (str) Unique identifier assigned to each customer order record.
+   customer_unique_id object (str) Identifier representing a unique customer across orders.
+   customer_zip_code_prefix int64 Customer's ZIP code prefix.
+   customer_city object (str) City where the customer is located.
+   customer_state object (str) State where the customer is located.
 
 2. Orders
-99,441 rows · 8 columns
-Column Name	Data Type	Description
-order_id	object (str)	Unique identifier of an order.
-customer_id	object (str)	Identifies the customer who placed the order.
-order_status	object (str)	Current status of the order.
-order_purchase_timestamp	object (str)	Date and time when the order was placed.
-order_approved_at	object (str)	Date and time when the order payment was approved.
-order_delivered_carrier_date	object (str)	Date and time when the order was handed over to the carrier.
-order_delivered_customer_date	object (str)	Date and time when the order was delivered to the customer.
-order_estimated_delivery_date	object (str)	Estimated delivery date of the order.
+   99,441 rows · 8 columns
+   Column Name Data Type Description
+   order_id object (str) Unique identifier of an order.
+   customer_id object (str) Identifies the customer who placed the order.
+   order_status object (str) Current status of the order.
+   order_purchase_timestamp object (str) Date and time when the order was placed.
+   order_approved_at object (str) Date and time when the order payment was approved.
+   order_delivered_carrier_date object (str) Date and time when the order was handed over to the carrier.
+   order_delivered_customer_date object (str) Date and time when the order was delivered to the customer.
+   order_estimated_delivery_date object (str) Estimated delivery date of the order.
 
 3. Order Items
-112,650 rows · 7 columns
-Column Name	Data Type	Description
-order_id	object (str)	Identifies the order associated with the item.
-order_item_id	int64	Sequential number identifying an item within an order.
-product_id	object (str)	Identifies the purchased product.
-seller_id	object (str)	Identifies the seller of the product.
-shipping_limit_date	object (str)	Deadline for the seller to hand over the item for shipping.
-price	float64	Price of the purchased item.
-freight_value	float64	Shipping cost associated with the item.
+   112,650 rows · 7 columns
+   Column Name Data Type Description
+   order_id object (str) Identifies the order associated with the item.
+   order_item_id int64 Sequential number identifying an item within an order.
+   product_id object (str) Identifies the purchased product.
+   seller_id object (str) Identifies the seller of the product.
+   shipping_limit_date object (str) Deadline for the seller to hand over the item for shipping.
+   price float64 Price of the purchased item.
+   freight_value float64 Shipping cost associated with the item.
 
 4. Products
-32,951 rows · 9 columns
-Column Name	Data Type	Description
-product_id	object (str)	Unique identifier of a product.
-product_category_name	object (str)	Category to which the product belongs.
-product_name_lenght	float64	Number of characters in the product name.
-product_description_lenght	float64	Number of characters in the product description.
-product_photos_qty	float64	Number of photos available for the product.
-product_weight_g	float64	Product weight in grams.
-product_length_cm	float64	Product length in centimeters.
-product_height_cm	float64	Product height in centimeters.
-product_width_cm	float64	Product width in centimeters.
+   32,951 rows · 9 columns
+   Column Name Data Type Description
+   product_id object (str) Unique identifier of a product.
+   product_category_name object (str) Category to which the product belongs.
+   product_name_lenght float64 Number of characters in the product name.
+   product_description_lenght float64 Number of characters in the product description.
+   product_photos_qty float64 Number of photos available for the product.
+   product_weight_g float64 Product weight in grams.
+   product_length_cm float64 Product length in centimeters.
+   product_height_cm float64 Product height in centimeters.
+   product_width_cm float64 Product width in centimeters.
 
-Note: The column names product_name_lenght and product_description_lenght retain their original spelling in the dataset.
-5. Sellers
+Note: The column names product_name_lenght and product_description_lenght retain their original spelling in the dataset. 5. Sellers
 3,095 rows · 4 columns
-Column Name	Data Type	Description
-seller_id	object (str)	Unique identifier assigned to each seller.
-seller_zip_code_prefix	int64	Seller's ZIP code prefix.
-seller_city	object (str)	City where the seller is located.
-seller_state	object (str)	State where the seller is located.
+Column Name Data Type Description
+seller_id object (str) Unique identifier assigned to each seller.
+seller_zip_code_prefix int64 Seller's ZIP code prefix.
+seller_city object (str) City where the seller is located.
+seller_state object (str) State where the seller is located.
 
 6. Order Payments
-103,886 rows · 5 columns
-Column Name	Data Type	Description
-order_id	object (str)	Identifies the order associated with the payment.
-payment_sequential	int64	Sequential number identifying a payment within an order.
-payment_type	object (str)	Payment method used by the customer.
-payment_installments	int64	Number of installments selected for payment.
-payment_value	float64	Total value of the payment.
+   103,886 rows · 5 columns
+   Column Name Data Type Description
+   order_id object (str) Identifies the order associated with the payment.
+   payment_sequential int64 Sequential number identifying a payment within an order.
+   payment_type object (str) Payment method used by the customer.
+   payment_installments int64 Number of installments selected for payment.
+   payment_value float64 Total value of the payment.
 
 7. Order Reviews
-99,224 rows · 7 columns
-Column Name	Data Type	Description
-review_id	object (str)	Unique identifier of a customer review.
-order_id	object (str)	Identifies the order associated with the review.
-review_score	int64	Customer rating given to the order, typically from 1 to 5.
-review_comment_title	object (str)	Title of the customer's review.
-review_comment_message	object (str)	Written feedback provided by the customer.
-review_creation_date	object (str)	Date when the review was created.
-review_answer_timestamp	object (str)	Date and time when the review was answered.
+   99,224 rows · 7 columns
+   Column Name Data Type Description
+   review_id object (str) Unique identifier of a customer review.
+   order_id object (str) Identifies the order associated with the review.
+   review_score int64 Customer rating given to the order, typically from 1 to 5.
+   review_comment_title object (str) Title of the customer's review.
+   review_comment_message object (str) Written feedback provided by the customer.
+   review_creation_date object (str) Date when the review was created.
+   review_answer_timestamp object (str) Date and time when the review was answered.
 
 8. Product Category Translation
-71 rows · 2 columns
-Column Name	Data Type	Description
-product_category_name	object (str)	Product category name in Portuguese.
-product_category_name_english	object (str)	Corresponding product category name in English.
+   71 rows · 2 columns
+   Column Name Data Type Description
+   product_category_name object (str) Product category name in Portuguese.
+   product_category_name_english object (str) Corresponding product category name in English.
 
 9. Geolocation
-1,000,163 rows · 5 columns
-Column Name	Data Type	Description
-geolocation_zip_code_prefix	int64	ZIP code prefix associated with the geographical location.
-geolocation_lat	float64	Latitude coordinate of the location.
-geolocation_lng	float64	Longitude coordinate of the location.
-geolocation_city	object (str)	City associated with the geographical location.
-geolocation_state	object (str)	State associated with the geographical location.
-
+   1,000,163 rows · 5 columns
+   Column Name Data Type Description
+   geolocation_zip_code_prefix int64 ZIP code prefix associated with the geographical location.
+   geolocation_lat float64 Latitude coordinate of the location.
+   geolocation_lng float64 Longitude coordinate of the location.
+   geolocation_city object (str) City associated with the geographical location.
+   geolocation_state object (str) State associated with the geographical location.
 
 Data Dictionary Summary
-Dataset	Rows	Columns
-Customers	99,441	5
-Orders	99,441	8
-Order Items	112,650	7
-Products	32,951	9
-Sellers	3,095	4
-Order Payments	103,886	5
-Order Reviews	99,224	7
-Product Category Translation	71	2
-Geolocation	1,000,163	5
-Total	1,650,922	52
+Dataset - Rows - Columns
+Customers 99,441 5
+Orders 99,441 8
+Order Items 112,650 7
+Products 32,951 9
+Sellers 3,095 4
+Order Payments 103,886 5
+Order Reviews 99,224 7
+Product Category Translation 71 2
+Geolocation 1,000,163 5
+Total 1,650,922 52

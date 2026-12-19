@@ -4,9 +4,6 @@ from database import engine
 # CART2INSIGHTS - SQL BUSINESS ANALYSIS
 # ==========================================
 
-# ==========================================
-# 1. SALES PERFORMANCE ANALYSIS
-# ==========================================
 
 # Query 1: Overall Sales KPIs
 
@@ -53,10 +50,8 @@ ORDER BY total_orders DESC;
 """
 
 
-
-# ==========================================
 # QUERY 4: TOP PRODUCT CATEGORIES
-# ==========================================
+
 
 # Identify one-hot encoded product category columns
 
@@ -144,9 +139,6 @@ LIMIT 10;
 """
 
 
-# ==========================================
-# 2. CUSTOMER ANALYSIS
-# ==========================================
 
 # Query 8: Repeat vs New Customers
 
@@ -817,6 +809,43 @@ GROUP BY product_category
 ORDER BY average_review_score DESC;
 """
 
+# QUERY 29: REVIEW SCORE BY CUSTOMER STATE
+import pandas as pd
+
+def GET_REVIEW_BY_CUSTOMER_STATE_QUERY(engine):
+    customer_columns = pd.read_sql("SHOW COLUMNS FROM customers", engine)
+
+    state_columns = [
+        col for col in customer_columns["Field"]
+        if col.startswith("customer_state_")
+    ]
+
+    state_case = "CASE " + " ".join(
+        f"WHEN c.`{col}` = 1 THEN '{col.replace('customer_state_', '')}'"
+        for col in state_columns
+    ) + " ELSE 'Unknown' END"
+
+    return f"""
+    SELECT
+        customer_state,
+        COUNT(*) AS total_reviews,
+        ROUND(AVG(review_score), 2) AS average_review_score,
+        SUM(CASE WHEN review_score = 5 THEN 1 ELSE 0 END) AS five_star_reviews,
+        SUM(CASE WHEN review_score <= 2 THEN 1 ELSE 0 END) AS low_score_reviews
+    FROM (
+        SELECT
+            r.review_id,
+            r.review_score,
+            {state_case} AS customer_state
+        FROM order_reviews r
+        JOIN orders o ON r.order_id = o.order_id
+        JOIN customers c ON o.customer_id = c.customer_id
+    ) AS state_reviews
+    GROUP BY customer_state
+    ORDER BY average_review_score DESC;
+    """
+
+# Query 30: Overall Business Performance Summary
 
 OVERALL_BUSINESS_PERFORMANCE_QUERY = """
 WITH order_metrics AS (
@@ -876,88 +905,3 @@ CROSS JOIN review_metrics r;
 """
 
 
-# ==========================================
-# 3. STANDALONE QUERY TESTING
-# ==========================================
-
-# This block executes ONLY when queries.py
-# is run directly, not when imported by app.py.
-
-if __name__ == "__main__":
-
-    import pandas as pd
-    from database import engine
-
-    # Query 1
-    df = pd.read_sql(SALES_OVERVIEW_QUERY, engine)
-
-    print("\nSALES PERFORMANCE OVERVIEW")
-    print(df.to_string(index=False))
-
-    # Query 2
-    monthly_sales = pd.read_sql(MONTHLY_SALES_QUERY, engine)
-
-    print("\nMONTHLY SALES PERFORMANCE")
-    print(monthly_sales.to_string(index=False))
-
-    # Query 3
-    sales_by_status = pd.read_sql(SALES_BY_STATUS_QUERY, engine)
-
-    print("\nSALES BY ORDER STATUS")
-    print(sales_by_status.to_string(index=False))
-
-    # Products table structure
-    print("\nPRODUCTS TABLE STRUCTURE")
-    products_structure = pd.read_sql("DESCRIBE products", engine)
-    print(products_structure.to_string(index=False))
-    
-
-    # Query 5
-    top_products = pd.read_sql(TOP_PRODUCTS_QUERY, engine)
-
-    print("\nTOP 10 BEST-SELLING PRODUCTS")
-    print(top_products.to_string(index=False))
-
-    # Query 6
-    top_revenue_products = pd.read_sql(
-        TOP_REVENUE_PRODUCTS_QUERY, engine
-    )
-
-    print("\nTOP 10 HIGHEST-REVENUE PRODUCTS")
-    print(top_revenue_products.to_string(index=False))
-
-    # Query 7
-    top_customers = pd.read_sql(TOP_CUSTOMERS_QUERY, engine)
-
-    print("\nTOP 10 CUSTOMERS BY SPENDING")
-    print(top_customers.to_string(index=False))
-
-    # Query 8
-    repeat_customers = pd.read_sql(
-        REPEAT_CUSTOMERS_QUERY, engine
-    )
-
-    print("\nREPEAT VS NEW CUSTOMERS")
-    print(repeat_customers.to_string(index=False))
-
-    # Customers table structure
-    print("\nCUSTOMERS TABLE STRUCTURE")
-    print(pd.read_sql("DESCRIBE customers", engine).to_string(index=False))
-
-    # Geolocation table structure
-    print("\nGEOLOCATION TABLE STRUCTURE")
-    print(pd.read_sql("DESCRIBE geolocation", engine).to_string(index=False))
-
-    # Query 9
-    customer_state = pd.read_sql(CUSTOMER_STATE_QUERY, engine)
-
-    print("\nCUSTOMER DISTRIBUTION BY STATE")
-    print(customer_state.to_string(index=False))
-
-    # Query 10
-    customer_state_percentage = pd.read_sql(
-        CUSTOMER_STATE_PERCENTAGE_QUERY, engine
-    )
-
-    print("\nCUSTOMER DISTRIBUTION BY STATE (PERCENTAGE)")
-    print(customer_state_percentage.to_string(index=False))

@@ -31,20 +31,84 @@ from queries import (
     REVIEW_BY_DELIVERY_DELAY_QUERY,
     REVIEW_CATEGORY_SATISFACTION_QUERY,
     OVERALL_BUSINESS_PERFORMANCE_QUERY,
+    GET_REVIEW_BY_CUSTOMER_STATE_QUERY,
+)
+
+# ==========================================
+# SALES ANALYSIS
+# ==========================================
+
+st.header("SALES ANALYSIS")
+
+# QUERY 1: SALES OVERVIEW
+
+st.subheader("Query 1: Sales Overview")
+
+df_sales_overview = pd.read_sql(
+    SALES_OVERVIEW_QUERY, engine
+)
+
+st.dataframe(df_sales_overview, width="stretch")
+
+
+
+# QUERY 2: MONTHLY SALES PERFORMANCE
+
+
+st.subheader("Query 2: Monthly Sales Performance")
+
+df_monthly_sales = pd.read_sql(
+    MONTHLY_SALES_QUERY,
+    engine
+)
+
+st.dataframe(
+    df_monthly_sales,
+    width="stretch",
+    hide_index=True
+)
+
+st.line_chart(
+    df_monthly_sales,
+    x="sales_month",
+    y="monthly_revenue"
 )
 
 
+# QUERY 3: SALES BY ORDER STATUS
+
+
+st.subheader("Query 3: Sales by Order Status")
+
+df_sales_status = pd.read_sql(
+    SALES_BY_STATUS_QUERY,
+    engine
+)
+
+st.dataframe(
+    df_sales_status,
+    width="stretch",
+    hide_index=True
+)
+
+st.bar_chart(
+    df_sales_status,
+    x="order_status",
+    y="total_order_value"
+)
+
+st.bar_chart(
+    df_sales_status,
+    x="order_status",
+    y="total_orders"
+)
 # ==========================================
 # PRODUCT ANALYSIS
 # ==========================================
 
-st.header("PRODUCT ANALYSIS")
-
-
-# ==========================================
 # QUERY 4: TOP PRODUCT CATEGORIES
-# ==========================================
 
+st.header("PRODUCT ANALYSIS")
 st.subheader("Query 4: Top Product Categories")
 
 df_top_categories = pd.read_sql(
@@ -63,15 +127,57 @@ st.bar_chart(
     y="total_orders"
 )
 
+# QUERY 5: TOP PRODUCTS
+
+st.subheader("Query 5: Top Products")
+
+df_top_products = pd.read_sql(
+    TOP_PRODUCTS_QUERY, engine
+)
+
+st.dataframe(df_top_products, width="stretch")
+
+
+# QUERY 6: TOP REVENUE-GENERATING PRODUCTS
+
+st.subheader("Query 6: Top Revenue-Generating Products")
+
+df_top_revenue_products = pd.read_sql(
+    TOP_REVENUE_PRODUCTS_QUERY, engine
+)
+
+st.dataframe(df_top_revenue_products, width="stretch")
+
+
+# QUERY 20: TOP PRODUCT CATEGORIES BY ORDERS
+
+
+st.subheader("Query 20: Top 10 Product Categories by Orders")
+
+df_top_categories_orders = pd.read_sql(
+    TOP_CATEGORIES_BY_ORDERS_QUERY, engine
+)
+
+st.dataframe(
+    df_top_categories_orders,
+    width="stretch"
+)
+
+st.bar_chart(
+    df_top_categories_orders,
+    x="product_category",
+    y="total_orders"
+)
+
 # ==========================================
 # CUSTOMER ANALYSIS
 # ==========================================
 
 st.header("CUSTOMER ANALYSIS")
 
-# ==========================================
+
 # QUERY 7: TOP 10 CUSTOMERS BY SPENDING
-# ==========================================
+
 
 st.subheader("Query 7: Top 10 Customers by Spending")
 
@@ -86,9 +192,9 @@ st.dataframe(
 )
 
 
-# ==========================================
+
 # QUERY 8: REPEAT VS NEW CUSTOMERS
-# ==========================================
+
 
 st.subheader("Query 8: Repeat vs New Customers")
 
@@ -102,9 +208,25 @@ st.dataframe(
     hide_index=True
 )
 
-# ==========================================
+# QUERY 9: Customer Distribution by State
+
+st.subheader("Query 9: Customer Distribution by State")
+
+df_customer_state = pd.read_sql(
+    CUSTOMER_STATE_QUERY, engine
+)
+
+st.dataframe(df_customer_state, width="stretch")
+
+st.bar_chart(
+    df_customer_state,
+    x="customer_state",
+    y="total_customers"
+)
+
+
 # QUERY 10: CUSTOMER DISTRIBUTION BY STATE (%)
-# ==========================================
+
 
 st.subheader("Query 10: Customer Distribution by State (%)")
 
@@ -120,10 +242,14 @@ st.bar_chart(
     y="customer_percentage"
 )
 
+# ==========================================
+# SELLER ANALYSIS
+# ==========================================
 
-# ==========================================
+st.header("SELLER ANALYSIS")
+
 # QUERY 11: SELLER DISTRIBUTION BY STATE
-# ==========================================
+
 
 st.subheader("Query 11: Seller Distribution by State")
 
@@ -140,9 +266,9 @@ st.bar_chart(
 )
 
 
-# ==========================================
+
 # QUERY 12: TOP 10 SELLERS BY REVENUE
-# ==========================================
+
 
 st.subheader("Query 12: Top 10 Sellers by Revenue")
 
@@ -159,9 +285,9 @@ st.bar_chart(
 )
 
 
-# ==========================================
+
 # QUERY 13: TOP 10 SELLERS BY NUMBER OF ORDERS
-# ==========================================
+
 
 st.subheader("Query 13: Top 10 Sellers by Number of Orders")
 
@@ -178,9 +304,9 @@ st.bar_chart(
 )
 
 
-# ==========================================
+
 # QUERY 14: SELLER PERFORMANCE ANALYSIS
-# ==========================================
+
 
 st.subheader("Query 14: Seller Performance Analysis")
 
@@ -196,10 +322,13 @@ st.bar_chart(
     y="total_revenue"
 )
 
+# ==========================================
+# DELIVERY ANALYSIS
+# ==========================================
 
-# ==========================================
+
 # QUERY 15: OVERALL DELIVERY PERFORMANCE
-# ==========================================
+
 
 st.header("DELIVERY ANALYSIS")
 
@@ -212,9 +341,9 @@ df_delivery_overview = pd.read_sql(
 st.dataframe(df_delivery_overview, width="stretch")
 
 
-# ==========================================
+
 # QUERY 16: DELIVERY STATUS DISTRIBUTION
-# ==========================================
+
 
 st.subheader("Query 16: Delivery Status Distribution")
 
@@ -229,9 +358,8 @@ st.bar_chart(
 )
 
 
-# ==========================================
+
 # QUERY 17: DELIVERY PERFORMANCE ANALYSIS
-# ==========================================
 
 st.subheader("Query 17: Delivery Performance Analysis")
 
@@ -242,9 +370,9 @@ df_delivery_performance = pd.read_sql(
 st.dataframe(df_delivery_performance, width="stretch")
 
 
-# ==========================================
+
 # QUERY 18: DELIVERY STATUS DISTRIBUTION
-# ==========================================
+
 
 st.subheader("Query 18: Delivery Status Distribution")
 
@@ -259,9 +387,9 @@ st.bar_chart(
 )
 
 
-# ==========================================
+
 # QUERY 19: AVERAGE DELIVERY TIME BY PRODUCT CATEGORY
-# ==========================================
+
 
 st.subheader("Query 19: Average Delivery Time by Product Category")
 
@@ -320,31 +448,12 @@ st.bar_chart(
 )
 
 
-# ==========================================
-# QUERY 20: TOP PRODUCT CATEGORIES BY ORDERS
-# ==========================================
-
-st.subheader("Query 20: Top 10 Product Categories by Orders")
-
-df_top_categories_orders = pd.read_sql(
-    TOP_CATEGORIES_BY_ORDERS_QUERY, engine
-)
-
-st.dataframe(
-    df_top_categories_orders,
-    width="stretch"
-)
-
-st.bar_chart(
-    df_top_categories_orders,
-    x="product_category",
-    y="total_orders"
-)
 
 
-# ==========================================
+
+
 # QUERY 21: CUSTOMER REVIEW SCORE DISTRIBUTION
-# ==========================================
+
 
 st.header("CUSTOMER EXPERIENCE ANALYSIS")
 
@@ -367,9 +476,9 @@ st.bar_chart(
 )
 
 
-# ==========================================
+
 # QUERY 22: AVERAGE REVIEW SCORE BY CATEGORY
-# ==========================================
+
 
 st.subheader("Query 22: Average Review Score by Product Category")
 
@@ -390,9 +499,9 @@ st.bar_chart(
 )
 
 
-# ==========================================
+
 # QUERY 23: MONTHLY CUSTOMER REVIEW TRENDS
-# ==========================================
+
 
 st.subheader("Query 23: Monthly Customer Review Trends")
 
@@ -418,9 +527,9 @@ st.line_chart(
     ]
 )
 
-# ==========================================
+
 # QUERY 24: REVIEW SCORE BY ORDER STATUS
-# ==========================================
+
 
 st.subheader("Query 24: Review Score by Order Status")
 
@@ -442,9 +551,9 @@ st.bar_chart(
 
 
 
-# ==========================================
+
 # QUERY 25: REVIEW SCORE BY CUSTOMER STATE
-# ==========================================
+
 
 st.subheader("Query 25: Review Score by Customer State")
 
@@ -506,9 +615,9 @@ st.bar_chart(
 )
 
 
-# ==========================================
+
 # QUERY 26: REVIEW SCORE BY PAYMENT TYPE
-# ==========================================
+
 
 st.subheader("Query 26: Review Score by Payment Type")
 
@@ -530,9 +639,9 @@ st.bar_chart(
 )
 
 
-# ==========================================
+
 # QUERY 27: DELIVERY DELAY VS REVIEW SCORE
-# ==========================================
+
 
 st.subheader("Query 27: Delivery Delay vs Review Score")
 
@@ -560,9 +669,9 @@ st.bar_chart(
 )
 
 
-# ==========================================
+
 # QUERY 28: PRODUCT CATEGORY REVIEW SATISFACTION
-# ==========================================
+
 
 st.subheader("Query 28: Review Satisfaction by Product Category")
 
@@ -590,52 +699,15 @@ st.bar_chart(
 )
 
 
-# ==========================================
+
 # QUERY 29: REVIEW SCORE BY CUSTOMER STATE
-# ==========================================
-
-customer_columns = pd.read_sql("SHOW COLUMNS FROM customers", engine)
-
-state_columns = [
-    col for col in customer_columns["Field"]
-    if col.startswith("customer_state_")
-]
-
-state_case = "CASE " + " ".join(
-    f"WHEN c.`{col}` = 1 THEN '{col.replace('customer_state_', '')}'"
-    for col in state_columns
-) + " ELSE 'Unknown' END"
-
-REVIEW_BY_CUSTOMER_STATE_QUERY = f"""
-SELECT
-    customer_state,
-    COUNT(*) AS total_reviews,
-    ROUND(AVG(review_score), 2) AS average_review_score,
-    SUM(CASE WHEN review_score = 5 THEN 1 ELSE 0 END)
-        AS five_star_reviews,
-    SUM(CASE WHEN review_score <= 2 THEN 1 ELSE 0 END)
-        AS low_score_reviews
-FROM (
-    SELECT
-        r.review_id,
-        r.review_score,
-        {state_case} AS customer_state
-    FROM order_reviews r
-    JOIN orders o
-        ON r.order_id = o.order_id
-    JOIN customers c
-        ON o.customer_id = c.customer_id
-) AS state_reviews
-GROUP BY customer_state
-ORDER BY average_review_score DESC;
-"""
-
-df_review_by_customer_state = pd.read_sql(
-    REVIEW_BY_CUSTOMER_STATE_QUERY,
-    engine
-)
 
 st.subheader("Query 29: Review Score by Customer State")
+
+df_review_by_customer_state = pd.read_sql(
+    GET_REVIEW_BY_CUSTOMER_STATE_QUERY(engine),
+    engine
+)
 
 st.dataframe(
     df_review_by_customer_state,
@@ -654,6 +726,7 @@ st.bar_chart(
     x="customer_state",
     y="total_reviews"
 )
+
 
 # Query 30: Overall Business Performance Summary
 
