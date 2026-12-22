@@ -33,7 +33,7 @@ Representative findings from the analysis include:
 - **Sellers:** The highest-revenue seller and the highest-order-volume seller were different, showing that sales volume does not always correlate directly with revenue.
 - **Delivery:** 89,922 orders were delivered on time and 6,533 were delayed. Average delivery time was 12.5 days.
 - **Customer satisfaction:** 67.93% of reviews were five-star reviews and 22.61% were four-star reviews.
-- **Statistical finding:** A Welch's independent-samples t-test found that delayed orders had significantly lower average review scores than on-time orders (4.15 versus 4.60, p < 0.001). A Mann-Whitney U test confirmed the result.
+- **Statistical finding:** A Welch's independent-samples t-test found that delayed orders had significantly lower average review scores than on-time orders (4.15 versus 4.60, p < 0.001).
 
 These findings establish an association between delivery delays and lower satisfaction, not proof that delay alone caused the difference.
 
@@ -101,7 +101,7 @@ Run the notebooks in numerical order:
    - seller revenue and order count
    - repeat-customer indicator
 6. **EDA** - performs univariate, bivariate, multivariate, trend, distribution, outlier, and correlation analysis.
-7. **Statistical analysis** - tests whether delivery delays are associated with lower review scores using Welch's t-test and Mann-Whitney U test.
+7. **Statistical analysis** - tests whether delivery delays are associated with lower review scores using Welch's t-test.
 
 ## SQL and Dashboard Coverage
 
